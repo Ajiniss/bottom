@@ -1049,7 +1049,15 @@ impl ProcWidgetState {
         filtered_data
     }
 
-    fn is_filter_active(&self) -> Option<String> {}
+    fn is_filter_active(&self) -> Option<&str> {
+        if self.is_search_enabled() {
+            None
+        } else if self.get_query().is_none() {
+            None
+        } else {
+            Some(self.get_query().tostr?)
+        }
+    }
 
     #[inline(always)]
     fn get_mut_proc_col(&mut self, index: usize) -> Option<&mut ProcColumn> {
