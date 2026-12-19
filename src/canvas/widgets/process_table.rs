@@ -5,6 +5,8 @@ use ratatui::{
     widgets::Paragraph,
 };
 
+use std::borrow::Cow;
+
 use crate::{
     app::App,
     canvas::{
@@ -80,6 +82,13 @@ impl Painter {
             .widget_states
             .get_mut(&widget_id)
         {
+            let active_filter = proc_widget_state.active_filter().map(str::to_string);
+
+            proc_widget_state.table.props.title = match active_filter {
+                Some(filter) => Some(format!(" Processes - {filter} ").into()),
+                None => Some(" Processes ".into()),
+            };
+
             let recalculate_column_widths =
                 should_get_widget_bounds || proc_widget_state.force_rerender;
 

@@ -1049,7 +1049,7 @@ impl ProcWidgetState {
         filtered_data
     }
 
-    fn active_filter(&self) -> Option<&str> {
+    pub fn active_filter(&self) -> Option<&str> {
         if self.is_search_enabled()
             || self.get_query().is_none()
             || self.proc_search.search_state.is_invalid_search
